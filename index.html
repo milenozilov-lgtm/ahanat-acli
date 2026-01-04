@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>היכל הכלי 2026</title>
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root { --gold: #c5a059; --bg: #f8f9fa; }
+        body { font-family: 'Assistant', sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; padding: 20px; }
+        .app-card { max-width: 500px; width: 100%; background: white; border-radius: 25px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-top: 6px solid var(--gold); }
+        h1 { color: var(--gold); text-align: center; font-weight: 200; font-size: 2.5rem; margin-bottom: 5px; }
+        .tagline { text-align: center; color: #888; font-size: 0.9rem; margin-bottom: 30px; }
+        .field { margin-bottom: 20px; }
+        label { display: block; font-weight: 700; margin-bottom: 8px; color: #444; }
+        textarea { width: 100%; border: 1px solid #eee; border-radius: 12px; padding: 12px; font-family: inherit; font-size: 1rem; box-sizing: border-box; background: #fafafa; }
+        .btn { width: 100%; padding: 15px; background: var(--gold); color: white; border: none; border-radius: 50px; font-size: 1.1rem; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn:hover { opacity: 0.9; transform: scale(0.98); }
+        #history { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+        .entry { background: #fffcf5; border-right: 4px solid var(--gold); padding: 15px; border-radius: 10px; margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6; }
+        .date { font-size: 0.7rem; color: #aaa; display: block; }
+    </style>
+</head>
+<body>
+    <div class="app-card">
+        <h1>היכל הכלי</h1>
+        <p class="tagline">זיכוך הרצון לקבלת שפע אינסופי</p>
+        
+        <div class="field">
+            <label>1. פינוי מקום (שחרור שליטה)</label>
+            <textarea id="f1" rows="2" placeholder="מה הרפיתי היום?"></textarea>
+        </div>
+        <div class="field">
+            <label>2. בניית מסך (התגברות)</label>
+            <textarea id="f2" rows="2" placeholder="איזה דחף עצרתי?"></textarea>
+        </div>
+        <div class="field">
+            <label>3. השוואת צורה (נתינה)</label>
+            <textarea id="f3" rows="2" placeholder="איזה טוב העברתי הלאה?"></textarea>
+        </div>
+        <div class="field">
+            <label>4. הודיה על השפע הקיים</label>
+            <textarea id="f4" rows="2" placeholder="מה האור שמרחיב אותי כעת?"></textarea>
+        </div>
+
+        <button class="btn" onclick="saveEntry()">חתום וזכך את הכלי</button>
+
+        <div id="history"></div>
+    </div>
+
+    <script>
+        function saveEntry() {
+            const entry = {
+                t: new Date().toLocaleString('he-IL'),
+                f1: document.getElementById('f1').value,
+                f2: document.getElementById('f2').value,
+                f3: document.getElementById('f3').value,
+                f4: document.getElementById('f4').value
+            };
+            if(!entry.f4) return alert("הוסיפי הודיה אחת כדי לפתוח את הכלי");
+            
+            let logs = JSON.parse(localStorage.getItem('vesselLogs') || '[]');
+            logs.unshift(entry);
+            localStorage.setItem('vesselLogs', JSON.stringify(logs));
+            displayLogs();
+            ["f1","f2","f3","f4"].forEach(id => document.getElementById(id).value = "");
+        }
+
+        function displayLogs() {
+            const logs = JSON.parse(localStorage.getItem('vesselLogs') || '[]');
+            document.getElementById('history').innerHTML = logs.map(l => `
+                <div class="entry">
+                    <span class="date">${l.t}</span>
+                    <strong>הודיה:</strong> ${l.f4}<br>
+                    ${l.f3 ? `<strong>נתינה:</strong> ${l.f3}` : ''}
+                </div>
+            `).join('');
+        }
+        displayLogs();
+    </script>
+</body>
+</html>
